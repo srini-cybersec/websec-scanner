@@ -1,0 +1,21 @@
+# Convenience wrapper for running WebSecScanner against local captures.
+#
+#   docker compose build
+#   docker compose run --rm websec-scanner scan /data/sample.har
+#
+# Mount the directory containing your HAR / raw captures at /data.
+services:
+  websec-scanner:
+    build: .
+    image: websec-scanner:latest
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    user: "10001:10001"
+    volumes:
+      - ./examples:/data:ro
+    # Override the command at runtime, e.g.:
+    #   docker compose run --rm websec-scanner scan /data/sample.har -f sarif
+    command: ["scan", "/data/sample.har"]

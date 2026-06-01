@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "websec-scanner"
+version = "1.0.0"
+description = "Passive web application security analyzer for HAR files and raw HTTP captures"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "srini-cybersec" }]
+keywords = [
+    "security",
+    "web-security",
+    "appsec",
+    "csp",
+    "owasp",
+    "sarif",
+    "http-headers",
+    "har",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+dependencies = [
+    "click>=8.1,<9",
+    "rich>=13.7,<14",
+    "jinja2>=3.1,<4",
+    "pyyaml>=6.0,<7",
+]
+
+[project.urls]
+Homepage = "https://github.com/srini-cybersec/websec-scanner"
+Repository = "https://github.com/srini-cybersec/websec-scanner"
+Issues = "https://github.com/srini-cybersec/websec-scanner/issues"
+
+[project.scripts]
+websec-scanner = "websec_scanner.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "C4", "SIM"]
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/websec_scanner/reporting/html.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_ignores = true
+warn_redundant_casts = true
+ignore_missing_imports = true
+no_strict_optional = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["src/websec_scanner"]
+branch = true
+
+[tool.bandit]
+exclude_dirs = ["tests"]

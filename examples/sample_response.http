@@ -1,0 +1,19 @@
+# @url: https://shop.example.com/account
+# @method: GET
+HTTP/2 200
+content-type: text/html; charset=utf-8
+server: nginx/1.18.0
+set-cookie: SESSIONID=abc123def456; Path=/
+content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' *
+
+<!doctype html>
+<html>
+<head><title>Your account</title></head>
+<body>
+  <img src="http://cdn.example.com/logo.png">
+  <form action="http://shop.example.com/login" method="post">
+    <input type="password" name="pw">
+  </form>
+  <p>Welcome back. Your saved card ends with 4242 4242 4242 4242.</p>
+</body>
+</html>

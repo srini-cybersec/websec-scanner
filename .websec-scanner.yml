@@ -1,0 +1,21 @@
+# Example WebSecScanner configuration.
+# Place a file named .websec-scanner.yml in your working directory, or point
+# at one with `websec-scanner scan ... --config path/to/config.yml`.
+
+# Drop findings below this severity from the report.
+# One of: INFO, LOW, MEDIUM, HIGH, CRITICAL
+min_severity: INFO
+
+# CI gate: exit non-zero if a finding at or above this severity is present.
+fail_on: HIGH
+
+# Redact sensitive evidence (secrets, card numbers) in reports.
+redact: true
+
+# Maximum response-body bytes to inspect (defence against huge captures).
+max_body_bytes: 2000000
+
+# Suppress specific rules by ID.
+excluded_rules:
+  # - WSS-HDR-004   # Permissions-Policy is informational for our app
+  # - WSS-HDR-005   # COOP not applicable to our API endpoints
